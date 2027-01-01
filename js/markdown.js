@@ -213,6 +213,12 @@ function renderTable(header, aligns, rows, opts) {
 
 // ---------- 인라인 ----------
 
+// 링크·이미지의 (주소). 괄호 한 겹까지 짝을 맞추고, 짝이 안 맞으면 첫 )에서 끝낸다.
+// 이미 변환된 조각(\u0000)이 들어오면 속성값 밖으로 HTML이 새므로 주소로 받지 않는다.
+const URL_PART = /\(((?:[^()\s\u0000]|\([^()\s\u0000]*\))+|[^)\s\u0000]+)\)/.source;
+const IMAGE_RE = new RegExp(`!\\[([^\\]]*)\\]${URL_PART}`, 'g');
+const LINK_RE = new RegExp(`\\[([^\\]]+)\\]${URL_PART}`, 'g');
+
 // 이미 변환된 HTML 조각은 자리표시자로 빼 두었다가 마지막에 되돌린다.
 // 그래야 링크 주소나 코드 안의 * 같은 문자가 강조 문법으로 바뀌지 않는다.
 function renderInline(text, opts) {
@@ -223,13 +229,15 @@ function renderInline(text, opts) {
 
   s = s.replace(/`([^`]+)`/g, (_, code) => stash(`<code>${code}</code>`));
 
-  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => {
+  s = s.replace(IMAGE_RE, (_, alt, src) => {
     const url = safeUrl(src);
     if (!url) return alt;
-    return stash(`<img src="${url}" alt="${alt}" loading="lazy">`);
+    // 속성값에는 태그를 넣을 수 없으므로 대체 텍스트의 코드는 글자만 남긴다
+    const altText = restore(alt, tokens).replace(/<\/?code>/g, '');
+    return stash(`<img src="${url}" alt="${altText}" loading="lazy">`);
   });
 
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+  s = s.replace(LINK_RE, (_, label, href) => {
     const url = safeUrl(href);
     const inner = renderEmphasis(label);
     if (!url) return inner;
@@ -244,10 +252,32 @@ function renderInline(text, opts) {
 }
 
 function renderEmphasis(s) {
-  return s
+  const html = s
     .replace(/\*\*(?=\S)(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/~~(?=\S)(.+?)~~/g, '<del>$1</del>')
     .replace(/\*(?=\S)([^*]+?)\*/g, '<em>$1</em>');
+  return fixNesting(html);
+}
+
+// 강조를 차례로 바꾸면 `**a *b***`처럼 겹친 곳에서 태그가 엇갈릴 수 있다.
+// 바깥 태그를 닫을 때 안쪽 태그를 먼저 닫고, 뒤에 내용이 남으면 다시 연다.
+function fixNesting(html) {
+  const open = [];
+  let fixed = html.replace(/<(\/?)(strong|em|del)>/g, (tag, slash, name) => {
+    if (!slash) {
+      open.push(name);
+      return tag;
+    }
+    const inner = open.splice(open.lastIndexOf(name)).slice(1);
+    open.push(...inner);
+    const closing = [...inner].reverse().map((n) => `</${n}>`).join('');
+    return `${closing}</${name}>${inner.map((n) => `<${n}>`).join('')}`;
+  });
+
+  // 다시 열었지만 내용이 없는 태그는 지운다
+  const empty = /<(strong|em|del)><\/\1>/g;
+  while (fixed.search(empty) !== -1) fixed = fixed.replace(empty, '');
+  return fixed;
 }
 
 function restore(s, tokens) {
