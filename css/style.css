@@ -1,41 +1,13 @@
 /* ==========================================================
-   테마 변수 — 색상은 반드시 여기서만 정의하고 변수로 참조한다
+   글꼴과 크기 변수 — 색상은 theme.css에서 정의하고 변수로 참조한다
    ========================================================== */
 :root {
-  --color-bg: #fdfdfc;
-  --color-surface: #f4f4f1;
-  --color-text: #1f2328;
-  --color-text-muted: #5b636c;
-  --color-accent: #1a5fb4;
-  --color-accent-soft: #e6eef9;
-  --color-border: #e4e4e0;
-  --color-code-bg: #f2f2ef;
-  --color-code-text: #2b2f33;
-  --color-danger: #b42318;
-
   --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, "D2Coding", monospace;
 
   --content-width: 43rem;
   --gutter: 1rem;
   --radius: 6px;
-
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --color-bg: #17181a;
-  --color-surface: #1f2124;
-  --color-text: #e4e4e1;
-  --color-text-muted: #9ea3a9;
-  --color-accent: #7cb0f2;
-  --color-accent-soft: #1f2d40;
-  --color-border: #2f3236;
-  --color-code-bg: #1f2125;
-  --color-code-text: #dcdcd8;
-  --color-danger: #f97066;
-
-  color-scheme: dark;
 }
 
 @media (min-width: 640px) {

@@ -1,15 +1,6 @@
-/* 화면 색상은 여기서만 정의하고 변수로 참조한다. 기본 색은 블로그와 같은 값이다.
+/* 공통 색상은 블로그의 css/theme.css에서 가져온다. 여기서는 이 앱에만 필요한 색만 정의한다.
    팔레트 색상값은 pixels.js에 있고 견본마다 --swatch-color로 넘어온다 */
 :root {
-  --color-bg: #fdfdfc;
-  --color-surface: #f4f4f1;
-  --color-text: #1f2328;
-  --color-text-muted: #5b636c;
-  --color-accent: #1a5fb4;
-  --color-on-accent: #ffffff;
-  --color-border: #e4e4e0;
-  --color-danger: #b42318;
-
   /* 빈칸의 바둑판 무늬와 격자선 */
   --color-empty-a: #eef0f3;
   --color-empty-b: #dce0e5;
@@ -18,24 +9,11 @@
   /* 어떤 도트 색 위에서도 보이도록 두 테마에서 같은 값을 쓴다 */
   --color-mark-light: #ffffff;
   --color-mark-dark: #10233b;
-
-  color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --color-bg: #17181a;
-  --color-surface: #1f2124;
-  --color-text: #e4e4e1;
-  --color-text-muted: #9ea3a9;
-  --color-accent: #7cb0f2;
-  --color-on-accent: #17181a;
-  --color-border: #2f3236;
-  --color-danger: #f97066;
-
   --color-empty-a: #3a3e44;
   --color-empty-b: #4a4f56;
-
-  color-scheme: dark;
 }
 
 *,

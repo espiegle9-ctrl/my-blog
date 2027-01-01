@@ -1,0 +1,35 @@
+/* ==========================================================
+   색상 팔레트 — 블로그와 모든 웹앱이 함께 쓴다
+   공통 색상은 여기서만 정의하고, 각자의 style.css보다 먼저 불러온다
+   ========================================================== */
+:root {
+  --color-bg: #fdfdfc;
+  --color-surface: #f4f4f1;
+  --color-text: #1f2328;
+  --color-text-muted: #5b636c;
+  --color-accent: #1a5fb4;
+  --color-on-accent: #ffffff;
+  --color-accent-soft: #e6eef9;
+  --color-border: #e4e4e0;
+  --color-code-bg: #f2f2ef;
+  --color-code-text: #2b2f33;
+  --color-danger: #b42318;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #17181a;
+  --color-surface: #1f2124;
+  --color-text: #e4e4e1;
+  --color-text-muted: #9ea3a9;
+  --color-accent: #7cb0f2;
+  --color-on-accent: #17181a;
+  --color-accent-soft: #1f2d40;
+  --color-border: #2f3236;
+  --color-code-bg: #1f2125;
+  --color-code-text: #dcdcd8;
+  --color-danger: #f97066;
+
+  color-scheme: dark;
+}
