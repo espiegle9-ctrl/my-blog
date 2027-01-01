@@ -6,6 +6,7 @@ import { initThemeToggle } from './theme.js';
 
 const SITE_TITLE = document.title;
 const app = document.getElementById('app');
+const appsSection = document.getElementById('apps');
 
 let postsPromise = null;
 let renderCount = 0;
@@ -168,6 +169,9 @@ function renderError(err) {
 async function render({ moveFocus = false } = {}) {
   const current = ++renderCount;
   const route = parseRoute();
+
+  // 웹앱 카드는 첫 화면에서만 보인다 (글을 불러오지 못해도 표시)
+  appsSection.hidden = route.name !== 'home';
 
   try {
     const { posts, failed } = await loadPosts();

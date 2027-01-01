@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="2048 게임 미리보기">
+  <style>
+    :root {
+      --bg: #dbe8f8; --board: #aebfd4; --empty: #c6d3e3; --dark: #10233b; --light: #ffffff;
+      --tile-2: #f7fbff;
+      --tile-4: #d6e7fb;
+      --tile-8: #b7d4f6;
+      --tile-16: #96bff0;
+      --tile-32: #74a9e8;
+      --tile-64: #2f74c8;
+      --tile-128: #2566b5;
+      --tile-256: #1d589f;
+      --tile-512: #174a89;
+      --tile-1024: #123c72;
+      --tile-2048: #f5bd1f;
+    }
+    .bg { fill: var(--bg); }
+    .board { fill: var(--board); }
+    .empty { fill: var(--empty); }
+    .t2 { fill: var(--tile-2); }
+    .t4 { fill: var(--tile-4); }
+    .t8 { fill: var(--tile-8); }
+    .t16 { fill: var(--tile-16); }
+    .t32 { fill: var(--tile-32); }
+    .t64 { fill: var(--tile-64); }
+    .t128 { fill: var(--tile-128); }
+    .t256 { fill: var(--tile-256); }
+    .t512 { fill: var(--tile-512); }
+    .t1024 { fill: var(--tile-1024); }
+    .t2048 { fill: var(--tile-2048); }
+    text { fill: var(--dark); font-family: "Segoe UI", -apple-system, sans-serif; font-weight: 700; }
+    .num { text-anchor: middle; dominant-baseline: central; }
+    .light { fill: var(--light); }
+  </style>
+  <rect class="bg" width="640" height="400"/>
+  <text x="40" y="222" font-size="84">2048</text>
+  <rect class="board" x="276" y="36" width="330" height="330" rx="10"/>
+  <rect class="t2" x="286" y="46" width="70" height="70" rx="6"/>
+  <text class="num" x="321" y="81" font-size="34">2</text>
+  <rect class="t8" x="366" y="46" width="70" height="70" rx="6"/>
+  <text class="num" x="401" y="81" font-size="34">8</text>
+  <rect class="t2" x="446" y="46" width="70" height="70" rx="6"/>
+  <text class="num" x="481" y="81" font-size="34">2</text>
+  <rect class="empty" x="526" y="46" width="70" height="70" rx="6"/>
+  <rect class="t4" x="286" y="126" width="70" height="70" rx="6"/>
+  <text class="num" x="321" y="161" font-size="34">4</text>
+  <rect class="t16" x="366" y="126" width="70" height="70" rx="6"/>
+  <text class="num" x="401" y="161" font-size="32">16</text>
+  <rect class="t32" x="446" y="126" width="70" height="70" rx="6"/>
+  <text class="num" x="481" y="161" font-size="32">32</text>
+  <rect class="t4" x="526" y="126" width="70" height="70" rx="6"/>
+  <text class="num" x="561" y="161" font-size="34">4</text>
+  <rect class="t8" x="286" y="206" width="70" height="70" rx="6"/>
+  <text class="num" x="321" y="241" font-size="34">8</text>
+  <rect class="t64" x="366" y="206" width="70" height="70" rx="6"/>
+  <text class="num light" x="401" y="241" font-size="32">64</text>
+  <rect class="t128" x="446" y="206" width="70" height="70" rx="6"/>
+  <text class="num light" x="481" y="241" font-size="28">128</text>
+  <rect class="t16" x="526" y="206" width="70" height="70" rx="6"/>
+  <text class="num" x="561" y="241" font-size="32">16</text>
+  <rect class="t2048" x="286" y="286" width="70" height="70" rx="6"/>
+  <text class="num" x="321" y="321" font-size="24">2048</text>
+  <rect class="t1024" x="366" y="286" width="70" height="70" rx="6"/>
+  <text class="num light" x="401" y="321" font-size="24">1024</text>
+  <rect class="t512" x="446" y="286" width="70" height="70" rx="6"/>
+  <text class="num light" x="481" y="321" font-size="28">512</text>
+  <rect class="t256" x="526" y="286" width="70" height="70" rx="6"/>
+  <text class="num light" x="561" y="321" font-size="28">256</text>
+</svg>

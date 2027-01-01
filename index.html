@@ -39,6 +39,23 @@
     <p class="status">글을 불러오는 중…</p>
   </main>
 
+  <!-- 미니 웹앱 카드: #app 안은 main.js가 다시 그리므로 바깥에 둔다. 첫 화면에서만 보인다 -->
+  <section id="apps" class="container apps-section" aria-labelledby="apps-title" hidden>
+    <h2 class="apps-title" id="apps-title">미니 웹앱</h2>
+    <ul class="app-list">
+      <li>
+        <!-- 상대 경로가 깨지지 않도록 주소 끝의 /를 유지한다 -->
+        <a class="app-card" href="apps/2048/">
+          <img class="app-card-preview" src="apps/2048/preview.svg" alt="" width="320" height="200" loading="lazy">
+          <span class="app-card-body">
+            <strong class="app-card-title">2048</strong>
+            <span class="app-card-desc">숫자 타일을 밀어 합쳐 2048을 만드는 퍼즐 게임. 방향키와 스와이프로 즐길 수 있어요.</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
   <footer class="site-footer">
     <div class="container">
       <p>© 2026 내 블로그</p>
