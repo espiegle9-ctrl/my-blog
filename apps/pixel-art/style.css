@@ -1,0 +1,274 @@
+/* 화면 색상은 여기서만 정의하고 변수로 참조한다. 기본 색은 블로그와 같은 값이다.
+   팔레트 색상값은 pixels.js에 있고 견본마다 --swatch-color로 넘어온다 */
+:root {
+  --color-bg: #fdfdfc;
+  --color-surface: #f4f4f1;
+  --color-text: #1f2328;
+  --color-text-muted: #5b636c;
+  --color-accent: #1a5fb4;
+  --color-on-accent: #ffffff;
+  --color-border: #e4e4e0;
+  --color-danger: #b42318;
+
+  /* 빈칸의 바둑판 무늬와 격자선 */
+  --color-empty-a: #eef0f3;
+  --color-empty-b: #dce0e5;
+  --color-grid-line: rgb(128 134 142 / 0.5);
+
+  /* 어떤 도트 색 위에서도 보이도록 두 테마에서 같은 값을 쓴다 */
+  --color-mark-light: #ffffff;
+  --color-mark-dark: #10233b;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #17181a;
+  --color-surface: #1f2124;
+  --color-text: #e4e4e1;
+  --color-text-muted: #9ea3a9;
+  --color-accent: #7cb0f2;
+  --color-on-accent: #17181a;
+  --color-border: #2f3236;
+  --color-danger: #f97066;
+
+  --color-empty-a: #3a3e44;
+  --color-empty-b: #4a4f56;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.app {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: 0.25rem 1rem 1.5rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1.3;
+}
+
+/* ---------- 버튼 ---------- */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-block: 0.5rem;
+}
+
+.button {
+  flex: 1 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-text-muted);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.button[aria-pressed="true"],
+.button-primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
+
+.button:disabled {
+  border: 1px dashed var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+/* ---------- 격자 ---------- */
+.grid {
+  /* 칸 크기가 고르도록 한 변을 16px의 배수로 내림한다 */
+  --grid-size: round(down, min(100%, 28rem), 16px);
+
+  position: relative;
+  width: var(--grid-size);
+  aspect-ratio: 1;
+  /* 가운데 정렬하되 반 픽셀 위치에 놓여 격자선이 흐려지지 않게 한다 */
+  margin-inline-start: round(down, (100% - var(--grid-size)) / 2, 1px);
+  background: repeating-conic-gradient(var(--color-empty-a) 0 25%, var(--color-empty-b) 0 50%) 0 0 / 6.25% 6.25%;
+  box-shadow: 0 0 0 1px var(--color-text-muted);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.grid-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* 격자선 */
+.grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px) 0 0 / 6.25% 6.25%,
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px) 0 0 / 6.25% 6.25%;
+  pointer-events: none;
+}
+
+.grid-cursor {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--y) * 6.25%);
+  left: calc(var(--x) * 6.25%);
+  width: 6.25%;
+  height: 6.25%;
+  box-shadow: 0 0 0 2px var(--color-mark-light), 0 0 0 4px var(--color-mark-dark);
+  pointer-events: none;
+}
+
+.grid-cursor[hidden] {
+  display: none;
+}
+
+/* ---------- 팔레트 ---------- */
+.palette {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(44px, 1fr));
+  gap: 3px;
+  margin-block: 0.5rem;
+}
+
+/* 좌우 여백을 빼고도 44px 견본 7개가 들어가는 너비부터 2줄로 놓는다 */
+@media (min-width: 360px) {
+  .palette {
+    grid-template-columns: repeat(7, minmax(44px, 1fr));
+  }
+}
+
+.swatch {
+  position: relative;
+  height: 44px;
+  forced-color-adjust: none;
+}
+
+.swatch:focus-within {
+  z-index: 1;
+}
+
+.swatch-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatch-color {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 1px solid var(--color-text-muted);
+  border-radius: 6px;
+  background: var(--swatch-color);
+  pointer-events: none;
+}
+
+.swatch-input:checked + .swatch-color {
+  border: 3px solid var(--color-accent);
+  box-shadow: inset 0 0 0 2px var(--color-bg);
+}
+
+.swatch-input:focus-visible + .swatch-color {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 체크 표시 */
+.swatch-input:checked + .swatch-color::after {
+  content: "";
+  width: 9px;
+  height: 16px;
+  margin-top: -5px;
+  border: solid var(--color-mark-dark);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.swatch-input:checked + .swatch-color[data-check="light"]::after {
+  border-color: var(--color-mark-light);
+}
+
+/* ---------- 안내 ---------- */
+.message,
+.hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.message:empty {
+  margin: 0;
+}
+
+.message-warning {
+  color: var(--color-danger);
+}
+
+.hint {
+  color: var(--color-text-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

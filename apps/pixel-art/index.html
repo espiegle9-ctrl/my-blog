@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>픽셀 아트 에디터 - 내 블로그</title>
+  <meta name="description" content="16×16 격자에 도트를 찍어 그림을 그리고 PNG로 저장하는 에디터">
+  <!-- 깜빡임 방지: CSS보다 먼저 블로그 테마를 적용한다. 값은 읽기만 한다 -->
+  <script>
+    (function () {
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme() {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = media.matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+      applyTheme();
+      media.addEventListener('change', applyTheme);
+      // 블로그에서 테마를 바꾸고 뒤로 가기로 돌아오면 멈춰 둔 페이지가 그대로 복원되므로 다시 읽는다
+      window.addEventListener('pageshow', applyTheme);
+    })();
+  </script>
+  <!-- 아이콘이 없으므로 브라우저의 favicon.ico 요청(404)을 막는다 -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div class="app">
+    <nav>
+      <a class="back-link" href="../../#/">← 블로그로 돌아가기</a>
+    </nav>
+
+    <main>
+      <h1>픽셀 아트 에디터</h1>
+
+      <div class="button-row" role="group" aria-label="도구">
+        <button type="button" class="button" id="pen" aria-pressed="true">펜</button>
+        <button type="button" class="button" id="eraser" aria-pressed="false">지우개</button>
+        <button type="button" class="button" id="undo" disabled>되돌리기</button>
+        <button type="button" class="button" id="redo" disabled>다시 실행</button>
+      </div>
+
+      <div class="grid" id="grid" role="application" tabindex="0" aria-label="16×16 그림 격자" aria-describedby="hint">
+        <canvas class="grid-canvas" id="canvas" width="16" height="16" aria-hidden="true"></canvas>
+        <div class="grid-cursor" id="cursor" hidden></div>
+      </div>
+
+      <!-- 견본은 main.js가 pixels.js의 팔레트로 채운다 -->
+      <div class="palette" id="palette" role="radiogroup" aria-label="색상"></div>
+
+      <div class="button-row">
+        <button type="button" class="button" id="clear">모두 지우기</button>
+        <button type="button" class="button button-primary" id="save-png">PNG 저장</button>
+      </div>
+
+      <p class="message" id="message" role="status"></p>
+      <p class="message message-warning" id="storage-warning" role="status"></p>
+      <p class="hint" id="hint">격자를 누르거나 끌어서 그리세요. 키보드로는 격자에서 방향키로 옮기고 Space나 Enter로 칠합니다. Shift+방향키는 이어서 칠하고, Ctrl+Z는 되돌립니다.</p>
+      <p class="visually-hidden" id="live" aria-live="polite"></p>
+    </main>
+  </div>
+</body>
+</html>
